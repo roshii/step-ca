@@ -1,26 +1,25 @@
-# step-ca
+# step-ca (weekly rebuild)
 
-Unofficial step-ca image rebuilt weekly from the latest
-[smallstep/certificates release](https://github.com/smallstep/certificates/releases/latest)
-using upstream's `docker/Dockerfile`. No fork or sync workflow is needed.
-Docker Hub receives `latest` and the upstream release tag (including its `v`
-prefix), both supporting `linux/amd64` and `linux/arm64`.
+Unofficial Docker image of [Smallstep `step-ca`](https://github.com/smallstep/certificates)
+for `linux/amd64` and `linux/arm64`. It rebuilds the latest upstream release
+every week using upstream's unmodified `docker/Dockerfile`, so base images and
+system packages can pick up updates between `step-ca` releases.
 
-## Publishing
+## Tags
 
-1. In this repository's GitHub Actions settings, set the `DOCKERHUB_USERNAME`
-   variable and the `DOCKERHUB_TOKEN` secret. The token must have push access to
-   `<username>/step-ca` on Docker Hub.
-2. Before the new workflow publishes to the same image, disable the old
-   `Docker Build & Push` workflow in the `certificates` fork and let any
-   in-progress runs finish.
-3. Run **Weekly Docker Build & Push** manually from the Actions tab. The
-   workflow is also scheduled for Saturdays at 21:37 UTC.
+- `latest`: the most recent upstream release built by this project.
+- `vX.Y.Z`: an image built from that upstream release.
 
-After the run, replace `<username>` and `<release-tag>` below and inspect both
-tags. They should show the same top-level `Digest` and list both Linux platforms.
+Each rebuild republishes `latest` and the tag for the release being built.
+A version tag can therefore point to a different image even when the `step-ca`
+version hasn't changed. Pin by image digest if you need an exact build.
 
-```sh
-docker buildx imagetools inspect '<username>/step-ca:latest'
-docker buildx imagetools inspect '<username>/step-ca:<release-tag>'
-```
+## Usage
+
+Follow the [official step-ca Docker documentation](https://smallstep.com/docs/step-ca/installation/#docker)
+and substitute this image for the official one.
+
+## Disclaimer
+
+This project is not affiliated with or endorsed by Smallstep. Report
+`step-ca` issues to the [upstream project](https://github.com/smallstep/certificates/issues).
