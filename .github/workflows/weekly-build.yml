@@ -2,25 +2,21 @@ name: Weekly Docker Build & Push
 
 on:
   schedule:
-    - cron: "0 3 * * 1"
+    - cron: "37 21 * * 6"
   workflow_dispatch:
 
 permissions:
   contents: read
-  packages: write
-  attestations: write
-  id-token: write
 
 jobs:
   call-build-push:
     name: Build & push step-ca image
     uses: ./.github/workflows/build-push-action.yml
     with:
-      image_name: "your-dockerhub-username/step-ca"
-      username: "your-dockerhub-username"
-      upstream_repo: "smallstep/step-ca"
-      registry: "docker.io"
-      dockerfile_path: "."
+      image_name: ${{ vars.DOCKERHUB_USERNAME }}/step-ca
+      dockerhub_username: ${{ vars.DOCKERHUB_USERNAME }}
+      upstream_repo: "smallstep/certificates"
+      dockerfile_path: "docker/Dockerfile"
       context_path: "."
     secrets:
-      registry_token: ${{ secrets.REGISTRY_TOKEN }}
+      dockerhub_token: ${{ secrets.DOCKERHUB_TOKEN }}
