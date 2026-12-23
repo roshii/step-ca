@@ -70,6 +70,8 @@ jobs:
             runner: ubuntu-26.04
           - architecture: arm64
             runner: ubuntu-26.04-arm
+          - architecture: riscv64
+            runner: ubuntu-24.04-riscv
     steps:
       - name: Checkout upstream source at tag
         uses: actions/checkout@v6
@@ -154,8 +156,8 @@ jobs:
           cd "${{ runner.temp }}/digests"
           shopt -s nullglob
           digests=(*)
-          if [[ ${#digests[@]} -ne 2 ]]; then
-            echo "::error::Expected 2 image digests, found ${#digests[@]}"
+          if [[ ${#digests[@]} -ne 3 ]]; then
+            echo "::error::Expected 3 image digests, found ${#digests[@]}"
             ls -la
             exit 1
           fi
